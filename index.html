@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cotizador de Seguro de Vida Gratis en 60 segundos | Velviv Financial</title>
+<meta name="description" content="Calcula gratis cuánto cuesta un seguro de vida: Term (protección de hipoteca), Final Expense (gastos finales) o IUL. Estimado al instante, sin Social Security.">
+<meta name="theme-color" content="#0a1d37">
+<meta property="og:title" content="¿Cuánto cuesta proteger a tu familia? Cotiza gratis en 60 segundos">
+<meta property="og:description" content="Term, Mortgage Protection, Final Expense e IUL. Estimado al instante.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1d37'/%3E%3Cpath d='M32 10l18 7v14c0 11-8 19-18 23C22 50 14 42 14 31V17z' fill='%2327d3a2'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%230a1d37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0a1d37; --navy2:#102a4c; --ink:#12233d; --muted:#5b6b82; --line:#e3e9f2;
+  --mint:#27d3a2; --mint2:#12b886; --gold:#f5b73b; --bg:#f4f7fb; --white:#fff; --danger:#d64545;
+  --radius:18px; --shadow:0 18px 50px rgba(5,17,38,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+
+/* header */
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:1.05rem}
+.logo svg{width:30px;height:30px}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}
+.lang button{border:0;background:transparent;color:#cfe0f5;padding:6px 12px;border-radius:99px;font-weight:700;font-size:.8rem}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(39,211,162,.22),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(245,183,59,.14),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:34px 0 64px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(39,211,162,.14);border:1px solid rgba(39,211,162,.4);color:#a9f3dc;padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:700}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(39,211,162,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(39,211,162,0)}100%{box-shadow:0 0 0 0 rgba(39,211,162,0)}}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;margin:16px 0 14px;font-weight:850;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--mint),#9af0d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:1.1rem;color:#c9d8ee;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{display:flex;align-items:center;gap:8px;font-size:.88rem;color:#dbe7f7;background:rgba(255,255,255,.07);padding:8px 12px;border-radius:12px}
+.chip b{color:var(--mint)}
+
+/* quoter card */
+.card{scroll-margin-top:10px;background:var(--white);color:var(--ink);border-radius:24px;box-shadow:var(--shadow);padding:22px;min-height:430px;display:flex;flex-direction:column;position:relative}
+.progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--mint2),var(--mint));border-radius:9px;transition:width .35s ease}
+.cardtop{display:flex;align-items:center;justify-content:space-between;min-height:30px;margin-bottom:8px}
+.back{border:0;background:none;color:var(--muted);font-weight:700;font-size:.9rem;padding:4px 6px;visibility:hidden}
+.back.on{visibility:visible}
+.stepcount{font-size:.8rem;color:var(--muted);font-weight:700}
+.stage{flex:1;display:flex;flex-direction:column;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{font-size:1.4rem;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:6px 0 4px}
+.hint{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;min-height:58px;font-weight:700;transition:.15s;width:100%}
+.opt:hover{border-color:var(--mint2);transform:translateY(-1px)}
+.opt.sel{border-color:var(--mint2);background:#effcf8}
+.opt .ic{font-size:1.5rem;line-height:1;flex:none}
+.opt .tx{display:flex;flex-direction:column;gap:2px}
+.opt .tx small{font-weight:500;color:var(--muted);font-size:.82rem;line-height:1.3}
+.opt .tx span.sm{font-size:.74rem;color:var(--mint2);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.opt.center{justify-content:center;text-align:center}
+.prod{padding:15px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.field label{font-weight:700;font-size:.88rem}
+.field input,.field select{border:2px solid var(--line);border-radius:12px;padding:14px;font-size:1.05rem;background:#fff;width:100%;min-height:54px}
+.field input:focus,.field select:focus{border-color:var(--mint2);outline:none}
+.field input.bad,.field select.bad{border-color:var(--danger)}
+.err{color:var(--danger);font-size:.86rem;font-weight:600;min-height:1.2em;margin-top:6px}
+.bigin{font-size:2.2rem!important;font-weight:800;text-align:center;letter-spacing:.02em}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:16px 18px;font-weight:800;font-size:1.05rem;width:100%;text-decoration:none;min-height:56px;transition:.15s}
+.btn.pri{background:linear-gradient(180deg,var(--mint),var(--mint2));color:#04271d;box-shadow:0 8px 22px rgba(18,184,134,.35)}
+.btn.pri:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn.sec{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn.wa{background:#25d366;color:#052e16}
+.btn[disabled]{opacity:.6;cursor:wait}
+.mt{margin-top:14px}.mt2{margin-top:22px}
+.micro{font-size:.76rem;color:var(--muted);line-height:1.4}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.74rem;color:var(--muted);line-height:1.4}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--mint2)}
+.lock{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.78rem;color:var(--muted);margin-top:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* calculating */
+.calc{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;text-align:center;gap:18px}
+.spin{width:64px;height:64px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--mint2);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.checks{list-style:none;display:flex;flex-direction:column;gap:8px;text-align:left}
+.checks li{opacity:.25;transition:.3s;font-weight:700}
+.checks li.on{opacity:1}
+.checks li::before{content:"○ ";color:var(--muted)}
+.checks li.on::before{content:"✓ ";color:var(--mint2)}
+
+/* teaser + results */
+.teaser{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:16px;text-align:center;margin:8px 0 4px}
+.teaser small{color:#a9bddb}
+.teaser .blur{font-size:2rem;font-weight:850;filter:blur(7px);user-select:none;letter-spacing:.03em;margin:2px 0}
+.res-head{font-size:.9rem;color:var(--muted);font-weight:700}
+.res-big{font-size:clamp(2.2rem,8vw,3rem);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:2px 0}
+.res-big small{font-size:1rem;font-weight:700;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.tier{border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.tier.me{border-color:var(--mint2);background:#effcf8}
+.tier b{display:block;font-size:1.02rem}
+.tier span{font-size:.74rem;color:var(--muted)}
+.tier .tag{display:block;font-size:.65rem;color:var(--mint2);font-weight:800;text-transform:uppercase}
+.note{background:#fff8e6;border:1px solid #fde4a4;border-radius:12px;padding:10px 12px;font-size:.82rem;color:#6b4e00;margin-top:10px}
+.good{display:flex;flex-direction:column;gap:6px;font-size:.9rem;margin:8px 0}
+.good div::before{content:"✓ ";color:var(--mint2);font-weight:900}
+.thanks{display:flex;gap:10px;align-items:flex-start;background:#effcf8;border:1px solid #bff0e0;border-radius:12px;padding:10px 12px;font-size:.88rem;margin-bottom:6px}
+
+/* sections */
+section.blk{padding:60px 0}
+section.blk h2{font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.02em;margin-bottom:8px;line-height:1.15}
+section.blk p.lead{color:var(--muted);max-width:38em}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.s3{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.s3 .n{width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--mint);display:grid;place-items:center;font-weight:900;margin-bottom:12px}
+.s3 h3{margin-bottom:4px}
+.s3 p{color:var(--muted);font-size:.95rem}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.pc .ic{font-size:1.8rem}
+.pc h3{margin:8px 0 4px}
+.pc p{color:var(--muted);font-size:.93rem}
+.pc button{margin-top:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--mint2);font-weight:900;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+.band{background:var(--navy);color:#fff;border-radius:24px;padding:34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.band h2{margin:0;font-size:1.6rem}
+.band .btn{width:auto;padding-inline:28px}
+
+footer{background:var(--navy);color:#9fb3d1;padding:36px 0 110px;font-size:.78rem;line-height:1.55}
+footer a{color:#cfe0f5}
+footer .ig{display:inline-block;margin-bottom:12px;font-weight:800;color:#fff;font-size:.95rem}
+footer p+p{margin-top:10px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,29,55,.96);backdrop-filter:blur(8px);display:none;transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+
+@media(max-width:860px){
+  .hero{padding:16px 0 36px}
+  h1{font-size:1.75rem;margin:10px 0 8px}
+  .hero p.sub{font-size:.95rem}
+  .chips{display:none}
+  .hero .grid{grid-template-columns:1fr;gap:22px}
+  .steps3,.prods{grid-template-columns:1fr}
+  .sticky{display:block}
+  .opts.c3{grid-template-columns:1fr 1fr}
+  .card{padding:18px;min-height:410px}
+  section.blk{padding:44px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l20 8v16c0 12-9 21-20 26C21 51 12 42 12 30V14z" fill="#27d3a2"/><path d="M23 31l7 7 12-14" fill="none" stroke="#0a1d37" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="brandName">Velviv Financial</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <span class="badge"><i></i><span data-t="badge"></span></span>
+      <h1 data-t-html="h1"></h1>
+      <p class="sub" data-t="sub"></p>
+      <div class="chips">
+        <div class="chip"><b>✓</b> <span data-t="chip1"></span></div>
+        <div class="chip"><b>✓</b> <span data-t="chip2"></span></div>
+        <div class="chip"><b>✓</b> <span data-t="chip3"></span></div>
+      </div>
+    </div>
+
+    <div class="card" id="quoter" aria-live="polite">
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      <div class="cardtop">
+        <button type="button" class="back" id="backBtn" data-t="back"></button>
+        <span class="stepcount" id="stepCount"></span>
+      </div>
+      <div class="stage" id="stage"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="como">
+  <div class="wrap">
+    <h2 data-t="how_h"></h2>
+    <p class="lead" data-t="how_p"></p>
+    <div class="steps3">
+      <div class="s3"><div class="n">1</div><h3 data-t="s1_h"></h3><p data-t="s1_p"></p></div>
+      <div class="s3"><div class="n">2</div><h3 data-t="s2_h"></h3><p data-t="s2_p"></p></div>
+      <div class="s3"><div class="n">3</div><h3 data-t="s3_h"></h3><p data-t="s3_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-t="which_h"></h2>
+    <div class="prods">
+      <div class="pc"><div class="ic">🏠</div><h3 data-t="p_term_h"></h3><p data-t="p_term_d"></p><button class="btn sec" type="button" data-start="term" data-t="quote_this"></button></div>
+      <div class="pc"><div class="ic">🕊️</div><h3 data-t="p_fe_h"></h3><p data-t="p_fe_d"></p><button class="btn sec" type="button" data-start="fe" data-t="quote_this"></button></div>
+      <div class="pc"><div class="ic">📈</div><h3 data-t="p_iul_h"></h3><p data-t="p_iul_d"></p><button class="btn sec" type="button" data-start="iul" data-t="quote_this"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-t="faq_h"></h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <h2 data-t="band_h"></h2>
+      <button class="btn pri" type="button" id="bandBtn" data-t="band_b"></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="ig" id="igLink" href="#" target="_blank" rel="noopener"></a>
+    <p id="licenseLine"></p>
+    <p data-t="disc1"></p>
+    <p data-t="disc2"></p>
+    <details style="background:transparent;border-color:rgba(255,255,255,.18);color:#9fb3d1">
+      <summary data-t="priv_h"></summary>
+      <p style="color:#9fb3d1" data-t="priv_p"></p>
+    </details>
+    <p id="copy"></p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><button class="btn pri" type="button" id="stickyBtn" data-t="band_b"></button></div>
+
+<noscript><div style="padding:20px;text-align:center">Activa JavaScript para usar el cotizador.</div></noscript>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — edita solo este bloque
+   ===================================================================== */
+const CONFIG = {
+  brand: 'Velviv Financial',
+  instagram: 'jose.patrimonio',          // sin @
+  whatsapp: '17867869061',               // solo dígitos con código de país; '' para ocultar el botón
+  phone: '',                             // ej. '+17867869061' para mostrar botón de llamada; '' para ocultar
+  licenseLine: '',                       // ej. 'Agente licenciado de seguros de vida. FL License #XXXXXXX · NPN #XXXXXXX'
+  leadEndpoint: '',                      // URL del Web App de Google Apps Script (ver /apps-script/Code.gs). Vacío = usa /lead (servidor local)
+  metaPixelId: '',                       // ej. '1234567890' — dispara PageView / ViewContent / Lead
+  ga4Id: '',                             // ej. 'G-XXXXXXXXXX'
+  defaultState: 'FL',
+  defaultLang: 'es'
+};
+
+/* =====================================================================
+   TEXTOS (ES / EN)
+   ===================================================================== */
+const TXT = {
+es:{
+ badge:'Gratis · 60 segundos · Sin compromiso',
+ h1:'¿Cuánto cuesta <em>proteger a tu familia</em> de verdad?',
+ sub:'Responde unas preguntas y mira tu estimado de seguro de vida al instante. Sin Social Security, sin datos bancarios, sin spam.',
+ chip1:'Estimado al instante', chip2:'No pedimos tu Social Security', chip3:'Revisado por un agente licenciado',
+ back:'← Atrás',
+ pick_q:'¿Qué quieres proteger?', pick_h:'Elige una opción para empezar. Toma menos de un minuto.',
+ term_t:'Mi casa y mi hipoteca', term_s:'Term · Mortgage Protection', term_d:'Que tu familia no pierda el hogar si algo te pasa.',
+ fe_t:'Los gastos de mi funeral', fe_s:'Final Expense · Gastos finales', fe_d:'Que tus hijos no tengan que pagar ni pedir prestado.',
+ iul_t:'Proteger y hacer crecer dinero', iul_s:'IUL · Vida Universal Indexada', iul_d:'Protección y valor en efectivo con potencial de crecimiento.',
+ q_age:'¿Cuántos años tienes?', h_age:'Tu edad es el factor que más pesa en el precio.', ph_age:'Edad', cont:'Continuar',
+ e_age:'Escribe una edad entre {min} y {max} para esta opción.',
+ q_sex:'¿Eres hombre o mujer?', h_sex:'Las aseguradoras usan estadísticas distintas para cada uno.', male:'Hombre', female:'Mujer',
+ q_tob:'¿Has usado tabaco o nicotina en el último año?', h_tob:'Incluye cigarrillos, vapeo, tabaco de mascar o parches.', no:'No', yes:'Sí',
+ q_cov:'¿Cuánto es el saldo de tu hipoteca?', h_cov:'Elige lo más cercano. Una agente lo ajusta contigo después.',
+ q_term:'¿Cuántos años te faltan de hipoteca?', h_term:'La cobertura debe durar mientras debas la casa.', years:'{n} años',
+ q_health:'¿Cómo describirías tu salud?', h_health:'Solo para estimar. No es un examen médico.',
+ hl_great:'Excelente', hl_great_s:'Sin condiciones, buen peso y presión', hl_good:'Buena', hl_good_s:'Controlas algo menor (colesterol, presión)', hl_fair:'Regular', hl_fair_s:'Diabetes, sobrepeso u otra condición',
+ q_fecov:'¿Cuánto quieres dejar para tus gastos finales?', h_fecov:'Funeral, entierro o cremación y deudas pendientes. Un funeral promedio en EE. UU. ronda $8,000–$15,000.',
+ q_cond:'¿Has tenido en los últimos 2 años infarto, derrame, cáncer, o usas oxígeno o diálisis?', h_cond:'Esto define si calificas para cobertura desde el día 1 o con período de espera.',
+ c_none:'No, ninguna de esas', c_yes:'Sí, alguna',
+ q_budget:'¿Cuánto podrías destinar al mes?', h_budget:'Una IUL se financia con primas mensuales. Elige un monto cómodo.',
+ q_goal:'¿Qué es lo más importante para ti?', h_goal:'Define cómo se estructura la póliza.',
+ g_prot:'Máxima protección', g_prot_s:'Mayor beneficio de fallecimiento para mi familia',
+ g_bal:'Equilibrio', g_bal_s:'Protección + ahorro creciendo en paralelo',
+ g_save:'Ahorro / retiro', g_save_s:'Acumular más valor en efectivo para mi futuro',
+ q_when:'¿Cuándo quieres tener tu cobertura?', h_when:'Para saber qué tan pronto debemos contactarte.',
+ w_now:'Lo antes posible', w_now_s:'Estoy listo para proteger a mi familia', w_month:'Este mes', w_month_s:'Quiero comparar opciones', w_look:'Solo estoy mirando', w_look_s:'Quiero saber precios primero',
+ calc1:'Analizando tu perfil…', calc2:'Comparando rangos del mercado…', calc3:'Preparando tu estimado…', calc_h:'Calculando tu estimado',
+ ready_h:'¡Tu estimado está listo!', ready_p:'Dinos a dónde enviarlo y un agente licenciado revisa opciones reales para ti.',
+ f_name:'Tu nombre', ph_name:'Nombre y apellido', f_phone:'Teléfono (WhatsApp o celular)', f_email:'Email (opcional)', f_state:'Estado donde vives',
+ consent:'Acepto que {brand} y un agente licenciado me contacten por llamada, mensaje de texto (SMS), WhatsApp o email al número y correo que di, incluso con marcación o mensajes automatizados, sobre seguros de vida. Mi consentimiento no es requisito para comprar. Pueden aplicar tarifas de mensajes y datos. Responde STOP para cancelar.',
+ submit:'Ver mi estimado ahora →', secure:'🔒 Tus datos no se venden ni se comparten con terceros para publicidad.',
+ e_name:'Escribe tu nombre.', e_phone:'Escribe un teléfono de 10 dígitos.', e_email:'Revisa el email.', e_consent:'Marca la casilla para continuar.',
+ sending:'Enviando…',
+ r_term:'Tu estimado mensual de {cov} en cobertura', r_fe:'Tu estimado mensual de {cov} en gastos finales', r_iul:'Tu inversión mensual de {cov}',
+ r_mo:'/mes', r_range:'{lo} – {hi}',
+ r_other:'Otras opciones comunes', r_you:'Tu selección',
+ r_perday:'Eso es menos de {d} al día.',
+ r_term_g1:'Prima nivelada: no sube durante {n} años', r_term_g2:'Muchas pólizas permiten convertirla a vida permanente', r_term_g3:'Algunas incluyen beneficios en vida por enfermedad grave (según aseguradora)',
+ r_fe_g1:'Dinero libre de impuestos para tu familia en días, no meses', r_fe_g2:'Sin examen médico en la mayoría de los casos', r_fe_g3:'Prima fija: nunca sube con la edad',
+ r_fe_note:'Por tus respuestas de salud, probablemente aplicas a una póliza de aceptación garantizada. Suelen tener un período de espera de 2 años (graded). Un agente puede buscar opciones sin espera.',
+ r_iul_db:'Beneficio de fallecimiento aprox.', r_iul_cv:'Valor en efectivo aprox. a los {n} años', r_iul_cv_note:'No garantizado. Depende del desempeño del índice, los costos y cómo se estructure la póliza.',
+ r_iul_g1:'Beneficio de fallecimiento libre de impuestos para tus beneficiarios (por regla general)', r_iul_g2:'Valor en efectivo con crecimiento ligado a un índice, con piso de 0% en la parte indexada', r_iul_g3:'Acceso al valor en efectivo mediante préstamos de la póliza (reduce el beneficio si no se paga)',
+ r_iul_warn:'Una IUL no es una inversión directa en bolsa. Tiene costos y los valores no están garantizados; si dejas de pagar, puede cancelarse. Pregunta por la ilustración completa.',
+ r_outage:'Para tu edad, las opciones de este producto son limitadas. Un agente revisará alternativas contigo.',
+ r_next_h:'¿Prefieres no esperar?', thanks_t:'¡Gracias, {name}! Recibimos tus datos. Un agente licenciado revisará opciones reales de aseguradoras para tu perfil y te contactará pronto.',
+ r_wa:'Hablar por WhatsApp ahora', r_call:'Llamar ahora', r_again:'Hacer otra cotización', r_follow:'Sígueme en Instagram @{ig}',
+ r_est:'Estimado ilustrativo. El precio final depende de la aseguradora, tu salud y las preguntas de suscripción.',
+ wa_msg:'Hola, soy {name}. Acabo de usar el cotizador ({prod}) y me salió un estimado de {range}. Quiero hablar con un agente.',
+ prod_term:'Term / Mortgage Protection', prod_fe:'Final Expense', prod_iul:'IUL',
+ how_h:'Cómo funciona', how_p:'Sin vueltas, sin presión y sin tecnicismos.',
+ s1_h:'Contesta unas preguntas', s1_p:'Edad, salud general y qué quieres proteger. Menos de un minuto.',
+ s2_h:'Ve tu estimado', s2_p:'Recibes un rango de precio realista según tu perfil.',
+ s3_h:'Habla con un agente', s3_p:'Un agente licenciado te muestra opciones reales. Tú decides si quieres seguir, o no.',
+ which_h:'¿Cuál es el seguro para ti?', quote_this:'Cotizar esta opción',
+ p_term_h:'Term y Mortgage Protection', p_term_d:'Cobertura por un número de años (por ejemplo, lo que te falta de hipoteca). Es la forma más económica de proteger un monto grande.',
+ p_fe_h:'Final Expense', p_fe_d:'Una póliza pequeña y permanente para cubrir funeral, entierro y deudas finales. Pensada para edades de 45 a 85, con aprobación sencilla.',
+ p_iul_h:'IUL', p_iul_d:'Seguro permanente con valor en efectivo ligado a un índice. Sirve para quien quiere proteger a su familia y a la vez ahorrar a largo plazo.',
+ faq_h:'Preguntas frecuentes',
+ faq:[
+  ['¿Este estimado es el precio final?','No. Es un rango ilustrativo basado en tus respuestas. El precio exacto lo define la aseguradora después de revisar tu perfil y, según el caso, historial de salud.'],
+  ['¿Cuánto cuesta usar el cotizador o hablar con un agente?','Nada. Cotizar y recibir asesoría es gratis y sin compromiso. Solo pagas si decides contratar una póliza.'],
+  ['¿Qué es Mortgage Protection?','Es seguro de vida (normalmente tipo Term) pensado para que tu familia pueda pagar la hipoteca si falta el ingreso principal. El dinero va a tus beneficiarios, no al banco, así que ellos deciden cómo usarlo.'],
+  ['¿Qué es Final Expense?','Un seguro de vida de monto pequeño (por lo general entre $5,000 y $35,000) para cubrir funeral, entierro o cremación y deudas finales. Suele tener preguntas de salud sencillas o ninguna.'],
+  ['¿Qué es una IUL y es para mí?','Es seguro de vida permanente con una parte de valor en efectivo cuyo crecimiento se acredita según un índice (con tope y piso). No es una inversión en bolsa, tiene costos y no está garantizada. Puede encajar si quieres protección y ahorro a largo plazo. Un agente te explica si tiene sentido para ti.'],
+  ['¿Qué pasa con mis datos?','Solo los usamos para darte tu estimado y contactarte sobre tu solicitud. No los vendemos. Puedes pedir que los borremos en cualquier momento.']
+ ],
+ band_h:'¿Listo para saber tu número?', band_b:'Cotizar gratis ahora',
+ disc1:'Los estimados son ilustrativos y no constituyen una oferta, cotización formal ni contrato de seguro. Las primas reales dependen de la aseguradora, tu salud (suscripción), edad, estado y otros factores. Los productos y la disponibilidad varían por estado. Servicios ofrecidos solo en estados donde el agente tiene licencia.',
+ disc2:'IUL: no es una inversión en bolsa; los valores en efectivo no están garantizados y los costos pueden reducirlos. Final Expense: algunas pólizas tienen período de espera. Este sitio no brinda asesoría legal, fiscal ni de inversiones.',
+ priv_h:'Privacidad y consentimiento', priv_p:'Recopilamos tu nombre, teléfono, email, estado y tus respuestas del cotizador únicamente para prepararte un estimado y contactarte sobre seguros de vida. No vendemos tu información. Puedes pedir que la eliminemos escribiéndonos por WhatsApp o email. Al enviar el formulario aceptas ser contactado según el texto de consentimiento mostrado junto al botón.',
+ states:'Selecciona…'
+},
+en:{
+ badge:'Free · 60 seconds · No obligation',
+ h1:'What does it <em>really cost to protect your family</em>?',
+ sub:'Answer a few questions and see your life insurance estimate instantly. No Social Security number, no bank info, no spam.',
+ chip1:'Instant estimate', chip2:'We never ask for your SSN', chip3:'Reviewed by a licensed agent',
+ back:'← Back',
+ pick_q:'What do you want to protect?', pick_h:'Pick one to get started. It takes under a minute.',
+ term_t:'My home and mortgage', term_s:'Term · Mortgage Protection', term_d:'So your family keeps the house if something happens to you.',
+ fe_t:'My funeral expenses', fe_s:'Final Expense', fe_d:'So your kids never have to pay or borrow.',
+ iul_t:'Protect and grow my money', iul_s:'IUL · Indexed Universal Life', iul_d:'Protection plus cash value with growth potential.',
+ q_age:'How old are you?', h_age:'Age is the biggest factor in price.', ph_age:'Age', cont:'Continue',
+ e_age:'Enter an age between {min} and {max} for this option.',
+ q_sex:'Are you male or female?', h_sex:'Insurers use different statistics for each.', male:'Male', female:'Female',
+ q_tob:'Have you used tobacco or nicotine in the last 12 months?', h_tob:'Includes cigarettes, vaping, chew, or patches.', no:'No', yes:'Yes',
+ q_cov:'What is your mortgage balance?', h_cov:'Pick the closest. An agent will fine-tune it with you.',
+ q_term:'How many years are left on your mortgage?', h_term:'Coverage should last as long as you owe on the house.', years:'{n} years',
+ q_health:'How would you describe your health?', h_health:'Just for an estimate. This is not a medical exam.',
+ hl_great:'Excellent', hl_great_s:'No conditions, healthy weight and blood pressure', hl_good:'Good', hl_good_s:'Something minor under control (cholesterol, BP)', hl_fair:'Fair', hl_fair_s:'Diabetes, overweight or another condition',
+ q_fecov:'How much do you want to leave for final expenses?', h_fecov:'Funeral, burial or cremation, and final debts. The average US funeral runs about $8,000–$15,000.',
+ q_cond:'In the last 2 years, have you had a heart attack, stroke, cancer, or do you use oxygen or dialysis?', h_cond:'This decides whether you qualify from day 1 or with a waiting period.',
+ c_none:'No, none of those', c_yes:'Yes, one or more',
+ q_budget:'How much could you put in each month?', h_budget:'An IUL is funded with monthly premiums. Pick a comfortable amount.',
+ q_goal:'What matters most to you?', h_goal:'This shapes how the policy is designed.',
+ g_prot:'Maximum protection', g_prot_s:'Bigger death benefit for my family',
+ g_bal:'Balanced', g_bal_s:'Protection plus savings growing side by side',
+ g_save:'Savings / retirement', g_save_s:'Build more cash value for my future',
+ q_when:'When do you want coverage?', h_when:'So we know how soon to reach out.',
+ w_now:'As soon as possible', w_now_s:'I’m ready to protect my family', w_month:'This month', w_month_s:'I want to compare options', w_look:'Just looking', w_look_s:'I want to see prices first',
+ calc1:'Analyzing your profile…', calc2:'Comparing market ranges…', calc3:'Preparing your estimate…', calc_h:'Calculating your estimate',
+ ready_h:'Your estimate is ready!', ready_p:'Tell us where to send it and a licensed agent will review real options for you.',
+ f_name:'Your name', ph_name:'First and last name', f_phone:'Phone (WhatsApp or mobile)', f_email:'Email (optional)', f_state:'State you live in',
+ consent:'I agree that {brand} and a licensed agent may contact me by phone call, text message (SMS), WhatsApp or email at the number and email I provided, including using automated dialing or messaging, about life insurance. My consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out.',
+ submit:'See my estimate now →', secure:'🔒 Your info is never sold or shared with third parties for advertising.',
+ e_name:'Enter your name.', e_phone:'Enter a 10-digit phone number.', e_email:'Check the email.', e_consent:'Check the box to continue.',
+ sending:'Sending…',
+ r_term:'Your estimated monthly cost for {cov} of coverage', r_fe:'Your estimated monthly cost for {cov} in final expense', r_iul:'Your monthly contribution of {cov}',
+ r_mo:'/mo', r_range:'{lo} – {hi}',
+ r_other:'Other common options', r_you:'Your pick',
+ r_perday:'That’s less than {d} a day.',
+ r_term_g1:'Level premium: it does not go up for {n} years', r_term_g2:'Many policies can be converted to permanent coverage', r_term_g3:'Some include living benefits for serious illness (varies by carrier)',
+ r_fe_g1:'Tax-free money for your family in days, not months', r_fe_g2:'No medical exam in most cases', r_fe_g3:'Fixed premium: it never goes up with age',
+ r_fe_note:'Based on your health answers, you will likely apply for a guaranteed-issue policy. These usually have a 2-year graded waiting period. An agent can look for options without a wait.',
+ r_iul_db:'Approx. death benefit', r_iul_cv:'Approx. cash value at {n} years', r_iul_cv_note:'Not guaranteed. Depends on index performance, costs and how the policy is designed.',
+ r_iul_g1:'Death benefit generally income-tax-free to your beneficiaries', r_iul_g2:'Cash value growth linked to an index, with a 0% floor on the indexed portion', r_iul_g3:'Access to cash value through policy loans (reduces the death benefit if unpaid)',
+ r_iul_warn:'An IUL is not a direct stock-market investment. It has costs, values are not guaranteed, and the policy can lapse if you stop paying. Ask for the full illustration.',
+ r_outage:'For your age, options for this product are limited. An agent will review alternatives with you.',
+ r_next_h:'Prefer not to wait?', thanks_t:'Thanks, {name}! We got your info. A licensed agent will review real carrier options for your profile and reach out soon.',
+ r_wa:'Chat on WhatsApp now', r_call:'Call now', r_again:'Run another quote', r_follow:'Follow me on Instagram @{ig}',
+ r_est:'Illustrative estimate. Final price depends on the carrier, your health and underwriting.',
+ wa_msg:'Hi, I’m {name}. I just used the quoter ({prod}) and got an estimate of {range}. I’d like to talk to an agent.',
+ prod_term:'Term / Mortgage Protection', prod_fe:'Final Expense', prod_iul:'IUL',
+ how_h:'How it works', how_p:'No runaround, no pressure, no jargon.',
+ s1_h:'Answer a few questions', s1_p:'Age, general health and what you want to protect. Under a minute.',
+ s2_h:'See your estimate', s2_p:'You get a realistic price range for your profile.',
+ s3_h:'Talk to an agent', s3_p:'A licensed agent shows you real options. You decide whether to move forward.',
+ which_h:'Which coverage is right for you?', quote_this:'Quote this option',
+ p_term_h:'Term and Mortgage Protection', p_term_d:'Coverage for a set number of years (like what’s left on your mortgage). The most affordable way to protect a large amount.',
+ p_fe_h:'Final Expense', p_fe_d:'A small permanent policy to cover funeral, burial and final debts. Built for ages 45–85 with simple approval.',
+ p_iul_h:'IUL', p_iul_d:'Permanent coverage with cash value linked to an index. For people who want to protect their family and save long term.',
+ faq_h:'Frequently asked questions',
+ faq:[
+  ['Is this estimate the final price?','No. It’s an illustrative range based on your answers. The exact price is set by the insurance company after it reviews your profile and, in some cases, your health history.'],
+  ['What does it cost to use the quoter or talk to an agent?','Nothing. Quoting and getting guidance is free with no obligation. You only pay if you decide to buy a policy.'],
+  ['What is Mortgage Protection?','Life insurance (usually Term) meant to help your family pay the mortgage if the main income is gone. The money goes to your beneficiaries, not the bank, so they decide how to use it.'],
+  ['What is Final Expense?','A small life insurance policy (typically $5,000–$35,000) to cover funeral, burial or cremation and final debts. It usually has simple health questions or none.'],
+  ['What is an IUL and is it for me?','Permanent life insurance with a cash value portion whose growth is credited based on an index (with a cap and a floor). It is not a stock-market investment, it has costs, and it is not guaranteed. It can fit if you want protection and long-term savings. An agent can explain if it makes sense for you.'],
+  ['What happens with my data?','We only use it to prepare your estimate and contact you about your request. We don’t sell it. You can ask us to delete it anytime.']
+ ],
+ band_h:'Ready to see your number?', band_b:'Get my free quote',
+ disc1:'Estimates are illustrative and are not an offer, formal quote or insurance contract. Actual premiums depend on the carrier, your health (underwriting), age, state and other factors. Products and availability vary by state. Services offered only in states where the agent is licensed.',
+ disc2:'IUL: not a stock-market investment; cash values are not guaranteed and costs can reduce them. Final Expense: some policies have a waiting period. This site does not provide legal, tax or investment advice.',
+ priv_h:'Privacy and consent', priv_p:'We collect your name, phone, email, state and your quoter answers only to prepare an estimate and contact you about life insurance. We do not sell your information. You can ask us to delete it by messaging us on WhatsApp or email. By submitting the form you agree to be contacted per the consent text shown next to the button.',
+ states:'Select…'
+}};
+
+const STATES=[['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']];
+
+/* =====================================================================
+   MOTOR DE ESTIMADOS (rangos ilustrativos de mercado, no de una aseguradora)
+   ===================================================================== */
+// interpolación geométrica entre puntos [edad, valor]
+function interp(tbl, age){
+  if(age<=tbl[0][0]) return tbl[0][1];
+  for(let i=1;i<tbl.length;i++){
+    if(age<=tbl[i][0]){
+      const [a0,v0]=tbl[i-1],[a1,v1]=tbl[i];
+      return v0*Math.pow(v1/v0,(age-a0)/(a1-a0));
+    }
+  }
+  return tbl[tbl.length-1][1];
+}
+// Term: $ por cada $1,000 de cobertura al mes (hombre, no fumador, salud buena, 20 años)
+const TERM_BASE=[[18,.050],[25,.052],[30,.056],[35,.064],[40,.088],[45,.136],[50,.220],[55,.380],[60,.640],[65,1.15],[70,2.1],[75,3.6]];
+const TERM_LEN={10:.75,15:.88,20:1,25:1.28,30:1.5};
+const TERM_MAXAGE={10:75,15:70,20:65,25:60,30:55};
+function calcTerm(a, cov, term){
+  let m=interp(TERM_BASE,a.age)*(cov/1000);
+  m*=TERM_LEN[term]||1;
+  if(a.age>=50 && term>=25) m*=1.12;
+  if(a.sex==='female') m*=.82;
+  if(a.tob==='yes') m*=2.5;
+  m*= a.health==='great'?.88: a.health==='fair'?1.35:1;
+  m+=5; // cargo de póliza aprox.
+  return band(m);
+}
+// Final Expense: $ por $1,000 al mes (hombre, no fumador, nivel/estándar)
+const FE_BASE=[[40,2.3],[45,3.0],[50,3.6],[55,4.5],[60,5.8],[65,7.6],[70,10.5],[75,15],[80,22],[85,32]];
+function calcFE(a, cov){
+  let m=interp(FE_BASE,a.age)*(cov/1000);
+  if(a.sex==='female') m*=.78;
+  if(a.tob==='yes') m*=1.4;
+  if(a.cond==='yes') m*=1.45; // aceptación garantizada
+  return band(m);
+}
+// IUL: beneficio de fallecimiento por cada $1 de prima mensual (diseño equilibrado, hombre no fumador)
+const IUL_DB=[[18,2100],[25,2000],[30,1750],[35,1500],[40,1200],[45,950],[50,750],[55,580],[60,450],[65,350],[70,280]];
+function calcIUL(a, budget){
+  let ratio=interp(IUL_DB,a.age);
+  if(a.sex==='female') ratio*=1.12;
+  if(a.tob==='yes') ratio*=.6;
+  if(a.health==='fair') ratio*=.85;
+  ratio*= a.goal==='prot'?1.35 : a.goal==='save'?.65 : 1;
+  const mid=budget*ratio;
+  const years=Math.min(30,Math.max(10, a.age<55? 65-a.age : 10));
+  const P=budget*12;
+  const fv=(r)=>P*((Math.pow(1+r,years)-1)/r);
+  return {
+    dbLow:rnd(mid*.85,1000), dbHigh:rnd(mid*1.15,1000),
+    cvLow:rnd(fv(.015)*.70,500), cvHigh:rnd(fv(.055)*.95,500), years
+  };
+}
+function band(m){ return {low:Math.max(1,Math.round(m*.85)), mid:Math.round(m), high:Math.round(m*1.2)}; }
+function rnd(v,step){ return Math.round(v/step)*step; }
+
+/* =====================================================================
+   ESTADO Y UTILIDADES
+   ===================================================================== */
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const S={lang:CONFIG.defaultLang,product:null,steps:[],i:-1,a:{},lead:null,sid:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random())};
+const urlp=new URLSearchParams(location.search);
+if(urlp.get('lang')==='en'||urlp.get('lang')==='es') S.lang=urlp.get('lang');
+const t=(k,v)=>{let s=(TXT[S.lang][k]??TXT.es[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s;};
+const track=(ev,data={})=>{
+  try{ if(window.fbq){ if(ev==='lead') fbq('track','Lead',data); else if(ev==='start') fbq('track','ViewContent',data); else fbq('trackCustom',ev,data);} }catch(e){}
+  try{ if(window.gtag){ gtag('event','quoter_'+ev,data);} }catch(e){}
+};
+(function loadTrackers(){
+  if(CONFIG.metaPixelId){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',CONFIG.metaPixelId);fbq('track','PageView');
+  }
+  if(CONFIG.ga4Id){
+    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.ga4Id;document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',CONFIG.ga4Id);
+  }
+})();
+
+/* ---------- textos estáticos ---------- */
+function applyStatic(){
+  document.documentElement.lang=S.lang;
+  $$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  $$('[data-t-html]').forEach(el=>el.innerHTML=t(el.dataset.tHtml));
+  $('#brandName').textContent=CONFIG.brand;
+  const ig=$('#igLink');ig.textContent='Instagram @'+CONFIG.instagram;ig.href='https://instagram.com/'+CONFIG.instagram;
+  $('#licenseLine').textContent=CONFIG.licenseLine||'';
+  $('#licenseLine').style.display=CONFIG.licenseLine?'':'none';
+  $('#copy').textContent='© '+new Date().getFullYear()+' '+CONFIG.brand;
+  $('#faq').innerHTML=t('faq').map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
+  document.title=S.lang==='es'?'Cotizador de Seguro de Vida Gratis en 60 segundos | '+CONFIG.brand:'Free Life Insurance Quote in 60 Seconds | '+CONFIG.brand;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ---------- flujo de pasos ---------- */
+const FLOWS={
+  term:['age','sex','tob','cov','term','health','when'],
+  fe:['age','sex','tob','fecov','cond','when'],
+  iul:['age','sex','tob','budget','goal','health','when']
+};
+const AGE={term:[18,75],fe:[40,85],iul:[18,70]};
+
+function start(product){
+  S.product=product;S.a={};S.steps=['pick'].concat(FLOWS[product]).concat(['calc','lead','result']);
+  S.i=1;S.lead=null;
+  track('start',{content_name:product});
+  render();
+  document.getElementById('quoter').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function go(i){S.i=i;render();}
+function next(){go(S.i+1);}
+function back(){ if(S.i<=1){S.product=null;S.i=-1;} else S.i-=1; render(); }
+
+function render(){
+  const stage=$('#stage');stage.style.animation='none';void stage.offsetWidth;stage.style.animation='';
+  const total=S.product?FLOWS[S.product].length:0;
+  const id=S.product?S.steps[S.i]:'pick';
+  const qn=S.product?Math.min(S.i,total):0;
+  const pct=!S.product?0:(id==='calc'||id==='lead'||id==='result')?(id==='result'?100:92):Math.round(((S.i-1)/(total+1))*100)+6;
+  $('#bar').style.width=pct+'%';
+  $('#stepCount').textContent=S.product&&qn>=1&&id!=='calc'&&id!=='lead'&&id!=='result'?qn+' / '+total:'';
+  $('#backBtn').classList.toggle('on',!!S.product&&id!=='calc'&&id!=='result');
+  $('#backBtn').textContent=t('back');
+  ({pick:rPick,age:rAge,sex:rSex,tob:rTob,cov:rCov,term:rTerm,health:rHealth,fecov:rFeCov,cond:rCond,budget:rBudget,goal:rGoal,when:rWhen,calc:rCalc,lead:rLead,result:rResult})[id]();
+  if(S.product&&(id==='lead'||id==='result'||id==='calc')){document.getElementById('quoter').scrollIntoView({behavior:'auto',block:'start'});}
+  const first=stage.querySelector('input,select,.opt');if(first&&id!=='pick'&&id!=='calc'){try{if(first.tagName==='INPUT'||first.tagName==='SELECT')first.focus({preventScroll:true});}catch(e){}}
+}
+
+/* helper: pregunta con opciones */
+function choice(key,qk,hk,opts,cols){
+  const sel=S.a[key];
+  $('#stage').innerHTML=`<h2 class="q">${esc(t(qk))}</h2><p class="hint">${esc(t(hk))}</p>
+  <div class="opts ${cols||''}">${opts.map(o=>`<button type="button" class="opt ${o.center?'center':''} ${sel===o.v?'sel':''}" data-v="${esc(o.v)}">
+    ${o.ic?`<span class="ic">${o.ic}</span>`:''}<span class="tx">${o.sm?`<span class="sm">${esc(o.sm)}</span>`:''}<span>${esc(o.l)}</span>${o.s?`<small>${esc(o.s)}</small>`:''}</span></button>`).join('')}</div>`;
+  $$('#stage .opt').forEach(b=>b.addEventListener('click',()=>{
+    S.a[key]=b.dataset.v;b.classList.add('sel');setTimeout(next,160);
+  }));
+}
+
+function rPick(){
+  $('#stage').innerHTML=`<h2 class="q">${esc(t('pick_q'))}</h2><p class="hint">${esc(t('pick_h'))}</p>
+  <div class="opts">
+   ${[['term','🏠'],['fe','🕊️'],['iul','📈']].map(([k,ic])=>`<button type="button" class="opt prod" data-p="${k}"><span class="ic">${ic}</span><span class="tx"><span>${esc(t(k+'_t'))}</span><span class="sm">${esc(t(k+'_s'))}</span><small>${esc(t(k+'_d'))}</small></span></button>`).join('')}
+  </div>
+  <p class="lock" style="margin-top:auto;padding-top:14px">🔒 ${esc(t('chip2'))}</p>`;
+  $$('#stage .opt').forEach(b=>b.addEventListener('click',()=>start(b.dataset.p)));
+}
+function rAge(){
+  const [mn,mx]=AGE[S.product];
+  $('#stage').innerHTML=`<h2 class="q">${esc(t('q_age'))}</h2><p class="hint">${esc(t('h_age'))}</p>
+  <div class="field"><input id="age" class="bigin" type="number" inputmode="numeric" pattern="[0-9]*" min="${mn}" max="${mx}" placeholder="${esc(t('ph_age'))}" value="${S.a.age||''}" aria-label="${esc(t('ph_age'))}"></div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn pri mt" type="button" id="ok">${esc(t('cont'))}</button>`;
+  const go_=()=>{const v=parseInt($('#age').value,10);
+    if(!(v>=mn&&v<=mx)){$('#age').classList.add('bad');$('#err').textContent=t('e_age',{min:mn,max:mx});return;}
+    S.a.age=v;next();};
+  $('#ok').onclick=go_;$('#age').addEventListener('keydown',e=>{if(e.key==='Enter')go_();});
+  $('#age').addEventListener('input',()=>{$('#age').classList.remove('bad');$('#err').textContent='';});
+}
+function rSex(){choice('sex','q_sex','h_sex',[{v:'male',l:t('male'),ic:'👨',center:true},{v:'female',l:t('female'),ic:'👩',center:true}],'c2');}
+function rTob(){choice('tob','q_tob','h_tob',[{v:'no',l:t('no'),ic:'🚭',center:true},{v:'yes',l:t('yes'),ic:'🚬',center:true}],'c2');}
+function rCov(){choice('cov','q_cov','h_cov',[100000,150000,200000,250000,300000,400000,500000,750000].map(v=>({v:String(v),l:usd(v),center:true})),'c2');}
+function rTerm(){
+  const a=S.a.age;
+  let opts=[15,20,25,30].filter(n=>a<=TERM_MAXAGE[n]).map(n=>({v:String(n),l:t('years',{n}),center:true}));
+  if(!opts.length) opts=[{v:'10',l:t('years',{n:10}),center:true}];
+  choice('term','q_term','h_term',opts,'c2');
+}
+function rHealth(){choice('health','q_health','h_health',[
+  {v:'great',l:t('hl_great'),s:t('hl_great_s'),ic:'💪'},{v:'good',l:t('hl_good'),s:t('hl_good_s'),ic:'🙂'},{v:'fair',l:t('hl_fair'),s:t('hl_fair_s'),ic:'🩺'}]);}
+function rFeCov(){choice('fecov','q_fecov','h_fecov',[5000,8000,10000,15000,20000,25000,30000].map(v=>({v:String(v),l:usd(v),center:true})),'c2');}
+function rCond(){choice('cond','q_cond','h_cond',[{v:'no',l:t('c_none'),ic:'✅'},{v:'yes',l:t('c_yes'),ic:'⚠️'}]);}
+function rBudget(){choice('budget','q_budget','h_budget',[100,150,200,300,500,750,1000].map(v=>({v:String(v),l:usd(v)+t('r_mo'),center:true})),'c2');}
+function rGoal(){choice('goal','q_goal','h_goal',[{v:'prot',l:t('g_prot'),s:t('g_prot_s'),ic:'🛡️'},{v:'bal',l:t('g_bal'),s:t('g_bal_s'),ic:'⚖️'},{v:'save',l:t('g_save'),s:t('g_save_s'),ic:'🌱'}]);}
+function rWhen(){choice('when','q_when','h_when',[{v:'now',l:t('w_now'),s:t('w_now_s'),ic:'⚡'},{v:'month',l:t('w_month'),s:t('w_month_s'),ic:'📅'},{v:'look',l:t('w_look'),s:t('w_look_s'),ic:'👀'}]);}
+
+function rCalc(){
+  $('#stage').innerHTML=`<div class="calc"><div class="spin" aria-hidden="true"></div><h2 class="q" style="margin:0">${esc(t('calc_h'))}</h2>
+  <ul class="checks"><li id="c1">${esc(t('calc1'))}</li><li id="c2">${esc(t('calc2'))}</li><li id="c3">${esc(t('calc3'))}</li></ul></div>`;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const d=reduce?150:700;
+  setTimeout(()=>$('#c1')&&$('#c1').classList.add('on'),d*.3);
+  setTimeout(()=>$('#c2')&&$('#c2').classList.add('on'),d*1.5);
+  setTimeout(()=>$('#c3')&&$('#c3').classList.add('on'),d*2.6);
+  setTimeout(()=>{ if(S.steps[S.i]==='calc') next(); },d*3.6);
+}
+
+function fmtPhone(v){const d=v.replace(/\D/g,'').replace(/^1(?=\d{10})/,'').slice(0,10);
+  if(d.length>6)return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;if(d.length>3)return `(${d.slice(0,3)}) ${d.slice(3)}`;return d;}
+function rLead(){
+  const stOpts=`<option value="">${esc(t('states'))}</option>`+STATES.map(([c,n])=>`<option value="${c}" ${c===(S.a.state||CONFIG.defaultState)?'selected':''}>${n}</option>`).join('');
+  $('#stage').innerHTML=`
+  <div class="teaser"><small>${esc(t('ready_h'))}</small><div class="blur" aria-hidden="true">$●●● – $●●●${esc(t('r_mo'))}</div></div>
+  <p class="hint" style="margin:6px 0 0">${esc(t('ready_p'))}</p>
+  <form id="lf" novalidate autocomplete="on">
+   <div class="field"><label for="n">${esc(t('f_name'))}</label><input id="n" name="name" autocomplete="name" placeholder="${esc(t('ph_name'))}" value="${esc(S.a.name||'')}"></div>
+   <div class="field"><label for="p">${esc(t('f_phone'))}</label><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(305) 555-0123" value="${esc(S.a.phone||'')}"></div>
+   <div class="field"><label for="e">${esc(t('f_email'))}</label><input id="e" name="email" type="email" autocomplete="email" placeholder="tu@email.com" value="${esc(S.a.email||'')}"></div>
+   <div class="field"><label for="s">${esc(t('f_state'))}</label><select id="s" name="state">${stOpts}</select></div>
+   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="consent"><input type="checkbox" id="c" name="consent"><span>${esc(t('consent',{brand:CONFIG.brand}))}</span></label>
+   <div class="err" id="err" role="alert"></div>
+   <button class="btn pri mt" type="submit" id="sub">${esc(t('submit'))}</button>
+   <p class="lock">${esc(t('secure'))}</p>
+  </form>`;
+  $('#p').addEventListener('input',e=>{e.target.value=fmtPhone(e.target.value);});
+  $('#lf').addEventListener('submit',submitLead);
+}
+
+function submitLead(ev){
+  ev.preventDefault();
+  const f=ev.target;
+  const name=f.name.value.trim(), phone=f.phone.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''), email=f.email.value.trim(), state=f.state.value;
+  $$('.bad',f).forEach(x=>x.classList.remove('bad'));
+  let err='';
+  if(name.length<2){f.name.classList.add('bad');err=t('e_name');}
+  else if(phone.length!==10||/^([0-1])/.test(phone)){f.phone.classList.add('bad');err=t('e_phone');}
+  else if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){f.email.classList.add('bad');err=t('e_email');}
+  else if(!state){f.state.classList.add('bad');err=t('f_state');}
+  else if(!f.consent.checked){err=t('e_consent');}
+  $('#err').textContent=err;
+  if(err) return;
+  if(f.website.value){ // honeypot: bot
+    S.lead={name,phone,email,state};S.a.name=name;return next();
+  }
+  Object.assign(S.a,{name,phone,email,state});
+  const q=estimate();
+  const hot=(S.a.when==='now')?'hot':(S.a.when==='month'?'warm':'cold');
+  const payload={
+    sid:S.sid, ts:new Date().toISOString(), lang:S.lang,
+    name,phone:'+1'+phone,email,state,
+    product:S.product, age:S.a.age, sex:S.a.sex, tobacco:S.a.tob,
+    coverage:S.a.cov||S.a.fecov||'', term_years:S.a.term||'', health:S.a.health||'', conditions:S.a.cond||'',
+    monthly_budget:S.a.budget||'', goal:S.a.goal||'', timeline:S.a.when, lead_temp:hot,
+    estimate_low:q.low||'', estimate_high:q.high||'', iul_db_low:q.dbLow||'', iul_db_high:q.dbHigh||'', iul_cv_low:q.cvLow||'', iul_cv_high:q.cvHigh||'',
+    consent:true, consent_text:t('consent',{brand:CONFIG.brand}),
+    page:location.href.split('#')[0], referrer:document.referrer||'',
+    utm_source:urlp.get('utm_source')||'', utm_medium:urlp.get('utm_medium')||'', utm_campaign:urlp.get('utm_campaign')||'', utm_content:urlp.get('utm_content')||'', utm_term:urlp.get('utm_term')||'',
+    fbclid:urlp.get('fbclid')||'', ua:navigator.userAgent
+  };
+  S.lead=payload;
+  const btn=$('#sub');btn.disabled=true;btn.textContent=t('sending');
+  sendLead(payload).finally(()=>{track('lead',{content_name:S.product,value:1,currency:'USD'});next();});
+}
+
+async function sendLead(p){
+  // respaldo local siempre
+  try{const k='vf_leads';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.push(p);localStorage.setItem(k,JSON.stringify(arr.slice(-20)));}catch(e){}
+  const url=CONFIG.leadEndpoint||'/lead';
+  try{
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);
+    // text/plain evita preflight CORS (Apps Script)
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:ctl.signal,keepalive:true,mode:CONFIG.leadEndpoint?'no-cors':'same-origin'});
+    clearTimeout(to);return r;
+  }catch(e){ return null; }
+}
+
+/* ---------- resultados ---------- */
+function estimate(){
+  const a=S.a;
+  if(S.product==='term'){const q=calcTerm(a,+a.cov,+a.term||20);return q;}
+  if(S.product==='fe'){return calcFE(a,+a.fecov);}
+  return calcIUL(a,+a.budget);
+}
+function covTiers(c,list){ // devuelve 3 valores vecinos
+  const i=list.indexOf(c);const idx=i<0?1:Math.min(Math.max(i,1),list.length-2);return [list[idx-1],list[idx],list[idx+1]];
+}
+function rResult(){
+  const a=S.a;let html='';const name=(a.name||'').split(' ')[0];
+  const head=`<div class="thanks"><span>✅</span><span>${esc(t('thanks_t',{name:name||(S.lang==='es'?'amigo/a':'friend')}))}</span></div>`;
+  let range='',prodName=t('prod_'+S.product);
+  if(S.product==='term'){
+    const q=estimate(),cov=+a.cov,term=+a.term||20;range=t('r_range',{lo:usd(q.low),hi:usd(q.high)});
+    const list=[100000,150000,200000,250000,300000,400000,500000,750000];const tiers=covTiers(cov,list);
+    html=`<div class="res-head">${esc(t('r_term',{cov:usd(cov)}))}</div>
+      <div class="res-big">${range}<small> ${esc(t('r_mo'))}</small></div>
+      <div class="micro">${esc(t('r_perday',{d:usd(Math.ceil(q.high/30))}))}</div>
+      ${tiersHtml(tiers.map(c=>({lab:usd(c),q:calcTerm(a,c,term),me:c===cov})))}
+      <div class="good"><div>${esc(t('r_term_g1',{n:term}))}</div><div>${esc(t('r_term_g2'))}</div><div>${esc(t('r_term_g3'))}</div></div>
+      ${a.age>TERM_MAXAGE[term]?`<div class="note">${esc(t('r_outage'))}</div>`:''}`;
+  } else if(S.product==='fe'){
+    const q=estimate(),cov=+a.fecov;range=t('r_range',{lo:usd(q.low),hi:usd(q.high)});
+    const list=[5000,8000,10000,15000,20000,25000,30000];const tiers=covTiers(cov,list);
+    html=`<div class="res-head">${esc(t('r_fe',{cov:usd(cov)}))}</div>
+      <div class="res-big">${range}<small> ${esc(t('r_mo'))}</small></div>
+      ${tiersHtml(tiers.map(c=>({lab:usd(c),q:calcFE(a,c),me:c===cov})))}
+      <div class="good"><div>${esc(t('r_fe_g1'))}</div><div>${esc(t('r_fe_g2'))}</div><div>${esc(t('r_fe_g3'))}</div></div>
+      ${a.cond==='yes'?`<div class="note">${esc(t('r_fe_note'))}</div>`:''}`;
+  } else {
+    const q=estimate(),b=+a.budget;range=usd(q.dbLow)+' – '+usd(q.dbHigh);
+    html=`<div class="res-head">${esc(t('r_iul',{cov:usd(b)+t('r_mo')}))}</div>
+      <div class="micro" style="margin-top:6px">${esc(t('r_iul_db'))}</div>
+      <div class="res-big">${usd(q.dbLow)} – ${usd(q.dbHigh)}</div>
+      <div class="micro" style="margin-top:10px">${esc(t('r_iul_cv',{n:q.years}))}</div>
+      <div class="res-big" style="font-size:1.7rem">${usd(q.cvLow)} – ${usd(q.cvHigh)}</div>
+      <div class="micro">${esc(t('r_iul_cv_note'))}</div>
+      <div class="good mt"><div>${esc(t('r_iul_g1'))}</div><div>${esc(t('r_iul_g2'))}</div><div>${esc(t('r_iul_g3'))}</div></div>
+      <div class="note">${esc(t('r_iul_warn'))}</div>`;
+  }
+  const waMsg=t('wa_msg',{name:a.name||'',prod:prodName,range:range+(S.product==='iul'?'':t('r_mo'))});
+  const wa=CONFIG.whatsapp?`<a class="btn wa mt" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(waMsg)}" id="waBtn">💬 ${esc(t('r_wa'))}</a>`:'';
+  const call=CONFIG.phone?`<a class="btn sec mt" href="tel:${CONFIG.phone}">📞 ${esc(t('r_call'))}</a>`:'';
+  $('#stage').innerHTML=head+html+`<p class="micro mt">${esc(t('r_est'))}</p>
+    <h3 style="margin-top:14px">${esc(t('r_next_h'))}</h3>${wa}${call}
+    <a class="btn sec mt" target="_blank" rel="noopener" href="https://instagram.com/${CONFIG.instagram}">📲 ${esc(t('r_follow',{ig:CONFIG.instagram}))}</a>
+    <button class="btn sec mt" type="button" id="again">${esc(t('r_again'))}</button>`;
+  $('#again').onclick=()=>{S.product=null;S.i=-1;S.a={};render();};
+  const w=$('#waBtn');if(w)w.addEventListener('click',()=>track('whatsapp_click',{content_name:S.product}));
+  $('#stepCount').textContent='';
+}
+function tiersHtml(items){
+  return `<div class="tiers">${items.map(it=>`<div class="tier ${it.me?'me':''}">${it.me?`<span class="tag">${esc(t('r_you'))}</span>`:'<span class="tag">&nbsp;</span>'}<b>${it.lab}</b><span>${usd(it.q.low)}–${usd(it.q.high)}${esc(t('r_mo'))}</span></div>`).join('')}</div>`;
+}
+
+/* ---------- eventos globales ---------- */
+$('#backBtn').addEventListener('click',back);
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;applyStatic();render();}));
+$$('[data-start]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.start)));
+function focusQuoter(){S.product=null;S.i=-1;render();document.getElementById('quoter').scrollIntoView({behavior:'smooth',block:'center'});}
+$('#bandBtn').addEventListener('click',focusQuoter);
+$('#stickyBtn').addEventListener('click',focusQuoter);
+// botón fijo móvil: visible cuando el cotizador sale de pantalla
+const io=new IntersectionObserver(([e])=>$('#sticky').classList.toggle('show',!e.isIntersecting),{threshold:.1});
+io.observe($('#quoter'));
+// abandono: guarda lead parcial si ya dio teléfono (no aplica: el teléfono se pide al final)
+applyStatic();render();
+</script>
+</body>
+</html>
